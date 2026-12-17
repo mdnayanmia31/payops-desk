@@ -16,11 +16,15 @@ import {
     LayoutDashboard,
     LogOut,
     Menu,
+    Webhook,
     X,
 } from 'lucide-react';
 import { type PropsWithChildren, useState } from 'react';
 
-const navigation = [{ name: 'Overview', href: '/dashboard', icon: LayoutDashboard }];
+const navigation = [
+    { name: 'Overview', href: '/dashboard', icon: LayoutDashboard },
+    { name: 'Webhooks', href: '/webhooks', icon: Webhook },
+];
 
 function Sidebar({ close }: { close?: () => void }) {
     const {

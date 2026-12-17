@@ -66,3 +66,30 @@
         }
     }
 }
+
+@layer components {
+    .data-table {
+        @apply w-full text-left text-[13px];
+    }
+    .data-table th {
+        @apply bg-zinc-50/90 px-3.5 py-3 text-xs font-medium whitespace-nowrap text-zinc-500;
+    }
+    .data-table td {
+        @apply border-t px-3.5 py-3.5;
+    }
+    .data-table :is(th, td):first-child {
+        @apply pl-5;
+    }
+    .data-table :is(th, td):last-child {
+        @apply pr-5;
+    }
+    .data-table tbody tr {
+        @apply relative transition-colors hover:bg-zinc-50/80;
+    }
+    .row-link {
+        @apply after:absolute after:inset-0;
+    }
+    .panel {
+        @apply min-w-0 overflow-hidden rounded-lg border bg-white;
+    }
+}
