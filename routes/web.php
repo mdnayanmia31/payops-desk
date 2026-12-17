@@ -1,8 +1,11 @@
 <?php
 
+use App\Http\Controllers\AiReviewController;
 use App\Http\Controllers\EscalateTicketController;
+use App\Http\Controllers\OverviewController;
 use App\Http\Controllers\StoreTicketMessageController;
 use App\Http\Controllers\TicketController;
+use App\Http\Controllers\TriageRuleController;
 use App\Http\Controllers\WebhookController;
 use App\Http\Controllers\WebhookTicketController;
 use Illuminate\Http\Request;
@@ -26,5 +29,13 @@ Route::middleware('auth')->group(function () {
     Route::post('/tickets/{ticket}/messages', StoreTicketMessageController::class)->name('tickets.messages.store');
     Route::post('/tickets/{ticket}/escalate', EscalateTicketController::class)->name('tickets.escalate');
 
-    Route::inertia('/dashboard', 'dashboard')->name('dashboard');
+    Route::post('/tickets/{ticket}/drafts', [AiReviewController::class, 'store'])->name('tickets.drafts.store');
+
+    Route::get('/ai-reviews', [AiReviewController::class, 'index'])->name('ai-reviews.index');
+    Route::patch('/ai-reviews/{message}', [AiReviewController::class, 'update'])->name('ai-reviews.update');
+
+    Route::resource('rules', TriageRuleController::class)->only(['index', 'store', 'update', 'destroy']);
+    Route::patch('/rules/{rule}/toggle', [TriageRuleController::class, 'toggle'])->name('rules.toggle');
+
+    Route::get('/dashboard', OverviewController::class)->name('dashboard');
 });

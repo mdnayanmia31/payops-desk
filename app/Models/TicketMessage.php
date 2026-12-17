@@ -8,6 +8,8 @@ use App\Enums\MessageAuthor;
 use App\Enums\MessageVisibility;
 use Database\Factories\TicketMessageFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -54,5 +56,12 @@ class TicketMessage extends Model
     public function author(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /** @param Builder<TicketMessage> $query */
+    #[Scope]
+    protected function drafts(Builder $query): void
+    {
+        $query->where('author_type', MessageAuthor::AiDraft);
     }
 }

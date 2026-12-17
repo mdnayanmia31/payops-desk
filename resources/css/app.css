@@ -83,6 +83,13 @@
     .data-table :is(th, td):last-child {
         @apply pr-5;
     }
+    @media (width < 40rem) {
+        .data-table :is(th, td):first-child,
+        .data-table :is(th, td):last-child,
+        .data-table :is(th, td) {
+            @apply px-2;
+        }
+    }
     .data-table tbody tr {
         @apply relative transition-colors hover:bg-zinc-50/80;
     }

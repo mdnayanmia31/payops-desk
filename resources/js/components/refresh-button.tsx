@@ -7,6 +7,8 @@ export function RefreshButton() {
     const [busy, setBusy] = useState(false);
     return (
         <Button
+            aria-label="Refresh"
+            className="max-sm:size-9"
             variant="outline"
             disabled={busy}
             onClick={() => {
@@ -15,7 +17,7 @@ export function RefreshButton() {
             }}
         >
             <RefreshCw className={busy ? 'animate-spin' : ''} />
-            Refresh
+            <span className="hidden sm:inline">Refresh</span>
         </Button>
     );
 }

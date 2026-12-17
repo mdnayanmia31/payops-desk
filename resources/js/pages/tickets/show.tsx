@@ -13,6 +13,7 @@ import type { WebhookDetails } from '@/types/webhook';
 import { Head, Link } from '@inertiajs/react';
 import { ArrowUpRight, ChevronRight } from 'lucide-react';
 import { useState } from 'react';
+import { DraftAction } from './draft-action';
 import { EscalateDialog } from './escalate-dialog';
 import { LinkedWebhook } from './linked-webhook';
 import { ReplyComposer } from './reply-composer';
@@ -54,10 +55,18 @@ export default function ShowTicket({
                         <ChevronRight className="size-3.5 text-zinc-400" />
                         <code>{ticket.reference}</code>
                     </nav>
-                    <Button variant="outline" onClick={() => setEscalating(true)}>
-                        <ArrowUpRight />
-                        {ticket.escalated_issue_ref ? 'Escalate again' : 'Escalate'}
-                    </Button>
+                    <div className="flex flex-wrap gap-2">
+                        <DraftAction
+                            ticket={ticket}
+                            pending={messages.some(
+                                (message) => message.ai_review_status === 'pending',
+                            )}
+                        />
+                        <Button variant="outline" onClick={() => setEscalating(true)}>
+                            <ArrowUpRight />
+                            {ticket.escalated_issue_ref ? 'Escalate again' : 'Escalate'}
+                        </Button>
+                    </div>
                 </div>
                 <h1 className="text-[22px] leading-8 font-semibold tracking-tight break-words">
                     {ticket.subject}

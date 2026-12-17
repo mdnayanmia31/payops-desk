@@ -9,9 +9,17 @@ import { Link, router, useForm } from '@inertiajs/react';
 import { ArrowUpRight, RotateCw, TicketPlus } from 'lucide-react';
 import { type ReactNode } from 'react';
 
-function Value({ label, children }: { label: string; children: ReactNode }) {
+function Value({
+    label,
+    children,
+    className = '',
+}: {
+    label: string;
+    children: ReactNode;
+    className?: string;
+}) {
     return (
-        <div className="min-w-0 space-y-1">
+        <div className={'min-w-0 space-y-1 ' + className}>
             <dt className="text-xs text-zinc-500">{label}</dt>
             <dd className="text-[13px] font-medium break-words">{children}</dd>
         </div>
@@ -35,7 +43,7 @@ export function WebhookInspector({ event, listUrl }: { event: WebhookDetails; li
                     <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
                         <HttpStatus code={event.http_status} />
                         <span className="font-medium">{rails[event.source]}</span>
-                        <span className="text-zinc-400">/</span>
+                        <span className="text-zinc-500">/</span>
                         <span className="text-zinc-600">{event.merchant.name}</span>
                         {event.merchant.environment === 'sandbox' && <Pill>Sandbox</Pill>}
                     </div>
@@ -69,16 +77,12 @@ export function WebhookInspector({ event, listUrl }: { event: WebhookDetails; li
                         <Value label="Amount">
                             <code>{event.amount ?? '—'}</code>
                         </Value>
-                        <div className="col-span-2">
-                            <Value label="Received">
-                                <code>{fullTime(event.received_at)}</code>
-                            </Value>
-                        </div>
-                        <div className="col-span-full">
-                            <Value label="Endpoint">
-                                <code className="text-xs break-all">{event.endpoint_url}</code>
-                            </Value>
-                        </div>
+                        <Value label="Received" className="col-span-2">
+                            <code>{fullTime(event.received_at)}</code>
+                        </Value>
+                        <Value label="Endpoint" className="col-span-full">
+                            <code className="text-xs break-all">{event.endpoint_url}</code>
+                        </Value>
                     </dl>
                     <div className="mt-6 space-y-4">
                         <JsonViewer title="Request payload" value={event.request_payload} />

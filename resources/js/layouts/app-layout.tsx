@@ -15,9 +15,11 @@ import {
     ChevronsUpDown,
     Inbox,
     LayoutDashboard,
+    ListChecks,
     LogOut,
     Menu,
     Webhook,
+    Workflow,
     X,
 } from 'lucide-react';
 import { type PropsWithChildren, useState } from 'react';
@@ -26,6 +28,8 @@ const navigation = [
     { name: 'Overview', href: '/dashboard', icon: LayoutDashboard },
     { name: 'Tickets', href: '/tickets', icon: Inbox },
     { name: 'Webhooks', href: '/webhooks', icon: Webhook },
+    { name: 'AI Reviews', href: '/ai-reviews', icon: ListChecks },
+    { name: 'Triage Rules', href: '/rules', icon: Workflow },
 ];
 
 function Sidebar({ close }: { close?: () => void }) {
