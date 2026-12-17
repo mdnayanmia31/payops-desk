@@ -1,17 +1,14 @@
 # PayOps Desk
 
-[![CI](https://github.com/mdnayanmia31/payops-desk/actions/workflows/tests.yml/badge.svg)](https://github.com/mdnayanmia31/payops-desk/actions/workflows/tests.yml)
+[![CI|107](https://github.com/mdnayanmia31/payops-desk/actions/workflows/tests.yml/badge.svg)](https://github.com/mdnayanmia31/payops-desk/actions/workflows/tests.yml)
 
 PayOps Desk is a support workbench for teams handling payments in Bangladesh. Engineers can trace a failed webhook to a merchant ticket, track response times, review draft replies and escalate bugs with the payment details attached.
 
-```mermaid
-flowchart LR
-    A["Signed webhook"] --> B["Verify and log"]
-    B -->|Failure matches a rule| C["Support ticket"]
-    D["Merchant report"] --> C
-    C -->|Approve or edit a draft| E["Public reply"]
-    C -->|Confirm a bug| F["Engineering issue"]
-```
+## Walkthrough
+
+<a href="https://raw.githubusercontent.com/mdnayanmia31/payops-desk/main/docs/images/walkthrough.gif"><img src="docs/images/walkthrough.gif" alt="PayOps Desk walkthrough showing overview metrics, webhook replay, ticket escalation, AI draft review, and triage rules" width="100%" /></a>
+
+Ops overview · bKash webhook replay · Ticket reply and escalation · Nagad draft approval · Triage rules
 
 ## Stack and rails
 
@@ -31,17 +28,61 @@ flowchart LR
 
 ## Screenshots
 
-Select any screenshot to see it at full size.
+### Ticket workbench
 
-| Operations overview | Ticket inbox |
-| :---: | :---: |
-| [![SLA breaches, failure rates by rail and draft review outcomes](docs/images/ops-overview.png)](docs/images/ops-overview.png) | [![Ticket filters, priorities, channels and assignees](docs/images/tickets-inbox.png)](docs/images/tickets-inbox.png) |
-| **Ticket workbench** | **Webhook inspector** |
-| [![Conversation, first-response deadline and linked bKash timeout for PO-1016](docs/images/tickets-workbench.png)](docs/images/tickets-workbench.png) | [![Verified bKash event with request JSON and a link to PO-1016](docs/images/webhook-inspector.png)](docs/images/webhook-inspector.png) |
-| **Engineering escalation** | **Triage rules** |
-| [![Reproduction steps and linked BanglaQR settlement timeout](docs/images/ticket-escalation.png)](docs/images/ticket-escalation.png) | [![Five ordered rules with priorities and automatic escalation for Stripe disputes](docs/images/triage-rules.png)](docs/images/triage-rules.png) |
-| **Draft edits** | **Mobile review queue** |
-| [![Original drafts and the replies reviewers sent for BanglaQR and Nagad](docs/images/ai-review-edits.png)](docs/images/ai-review-edits.png) | [<img src="docs/images/ai-reviews.png" width="30%" alt="Pending drafts with reject, edit and approve actions on a phone">](docs/images/ai-reviews.png) |
+<a href="https://raw.githubusercontent.com/mdnayanmia31/payops-desk/main/docs/images/tickets-workbench.png"><img src="docs/images/tickets-workbench.png" alt="Ticket PO-1016 with a merchant message, internal note, pending draft and linked bKash timeout" width="100%" /></a>
+
+PO-1016 shows the merchant’s debit report, the first-response deadline and the linked bKash event.
+
+### Webhook inspector
+
+<a href="https://raw.githubusercontent.com/mdnayanmia31/payops-desk/main/docs/images/webhook-inspector.png"><img src="docs/images/webhook-inspector.png" alt="Webhook inspector showing the bKash execution timeout, verified signature, JSON payload and replay action" width="100%" /></a>
+
+Check the payment details and HTTP 504 response before simulating another delivery.
+
+<details>
+<summary>Operations overview</summary>
+
+<a href="https://raw.githubusercontent.com/mdnayanmia31/payops-desk/main/docs/images/ops-overview.png"><img src="docs/images/ops-overview.png" alt="First-response breaches, webhook failure rates by payment rail and draft review outcomes" width="100%" /></a>
+
+</details>
+
+<details>
+<summary>Ticket inbox</summary>
+
+<a href="https://raw.githubusercontent.com/mdnayanmia31/payops-desk/main/docs/images/tickets-inbox.png"><img src="docs/images/tickets-inbox.png" alt="Support tickets with status, priority, channel, assignee and SLA filters" width="100%" /></a>
+
+</details>
+
+<details>
+<summary>Engineering escalation</summary>
+
+<a href="https://raw.githubusercontent.com/mdnayanmia31/payops-desk/main/docs/images/ticket-escalation.png"><img src="docs/images/ticket-escalation.png" alt="Linear escalation with reproduction steps and a linked BanglaQR settlement timeout" width="100%" /></a>
+
+</details>
+
+<details>
+<summary>AI draft edits</summary>
+
+<a href="https://raw.githubusercontent.com/mdnayanmia31/payops-desk/main/docs/images/ai-review-edits.png"><img src="docs/images/ai-review-edits.png" alt="Original drafts and edited replies for BanglaQR and Nagad tickets" width="100%" /></a>
+
+</details>
+
+<details>
+<summary>Mobile review queue</summary>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/mdnayanmia31/payops-desk/main/docs/images/ai-reviews.png"><img src="docs/images/ai-reviews.png" alt="Pending drafts on a phone with options to reject, edit or approve each reply" width="360" /></a>
+</p>
+
+</details>
+
+<details>
+<summary>Triage rules</summary>
+
+<a href="https://raw.githubusercontent.com/mdnayanmia31/payops-desk/main/docs/images/triage-rules.png"><img src="docs/images/triage-rules.png" alt="Five active rules in matching order with priorities and automatic escalation for Stripe disputes" width="100%" /></a>
+
+</details>
 
 ## Run locally
 
@@ -99,6 +140,15 @@ Repeating a signed event with the same ID returns the existing record. Reusing a
 - Escalations default to `logged_dry_run`. Set `PAYOPS_DESK_ESCALATION_WEBHOOK_URL` to a trusted relay to send JSON after the issue is committed. The relay handles credentials and routing to Linear, Slack or Telegram.
 
 ## Data Model & Architecture
+
+```mermaid
+flowchart LR
+    A["Signed webhook"] --> B["Verify and log"]
+    B -->|Failure matches a rule| C["Support ticket"]
+    D["Merchant report"] --> C
+    C -->|Approve or edit a draft| E["Public reply"]
+    C -->|Confirm a bug| F["Engineering issue"]
+```
 
 The seven application tables are `users`, `merchants`, `webhook_events`, `tickets`, `ticket_messages`, `triage_rules` and `escalation_logs`. A ticket belongs to a merchant and may link to one of its failed events. Messages retain the conversation and draft decisions. Each handoff records the exact outbound payload and delivery result.
 
