@@ -1,0 +1,68 @@
+@import 'tailwindcss' source(none);
+@import 'tw-animate-css';
+@source '../js';
+@source '../views';
+
+@font-face {
+    font-family: Inter;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+}
+
+@theme {
+    --font-sans: Inter, system-ui, sans-serif;
+    --font-mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    --color-background: #fff;
+    --color-foreground: #18181b;
+    --color-primary: #18181b;
+    --color-primary-foreground: #fff;
+    --color-secondary: #f4f4f5;
+    --color-secondary-foreground: #27272a;
+    --color-popover: #fff;
+    --color-popover-foreground: #18181b;
+    --color-muted-foreground: #71717a;
+    --color-accent: #f4f4f5;
+    --color-accent-foreground: #18181b;
+    --color-destructive: #be123c;
+    --color-ring: #a1a1aa;
+    --color-input: #e4e4e7;
+}
+
+@layer base {
+    * {
+        @apply border-zinc-200;
+    }
+    body {
+        @apply bg-[#fafafa] font-sans text-sm text-foreground;
+    }
+    button:not(:disabled),
+    select:not(:disabled),
+    [role='menuitem'] {
+        cursor: pointer;
+    }
+    label {
+        @apply text-[13px] font-medium;
+    }
+    code,
+    time,
+    pre,
+    .font-mono {
+        @apply tabular-nums;
+    }
+    a:focus-visible,
+    button:focus-visible {
+        @apply outline-2 outline-offset-2 outline-zinc-500;
+    }
+    svg {
+        flex-shrink: 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::after,
+        *::before {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
