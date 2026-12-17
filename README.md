@@ -8,6 +8,16 @@ PayOps Desk is an internal workbench for Bangladesh payment support teams. Engin
 - SQLite by default. PostgreSQL uses the same migrations.
 - bKash Tokenized Checkout, Nagad Merchant Checkout and Disbursement, SSLCommerz IPN, BanglaQR settlement, NPSB and BEFTN transfers, and Stripe USD billing. BEFTN uses the `npsb` source and a `beftn.*` event type.
 
+## Documentation
+
+| Guide | Who it helps | What to look up |
+| --- | --- | --- |
+| [Operations guide](docs/operations-guide.md) | Merchant operations and onboarding teams | Follow a bKash debit report from the first reply to resolution. |
+| [Webhook troubleshooting](docs/webhook-troubleshooting.md) | Support engineers and integrating developers | Reproduce signature, retry, payment and ticket-link errors. |
+| [Architecture and data model](docs/architecture.md) | Backend engineers | Trace an event through the services, transactions and seven tables. |
+| [Draft review and escalation](docs/ai-review-and-escalation.md) | Reviewers and support leads | Classify a draft failure or prepare an engineering issue. |
+| [Testing and bug log](docs/testing-and-bug-log.md) | QA and engineering teams | Check results for both databases, browser tests and regression fixes. |
+
 ## Run locally
 
 Use PHP 8.3+ with PDO SQLite, Composer 2, Node 22.13+ and npm. Run the following commands in a fresh clone.
@@ -24,6 +34,8 @@ composer run dev
 Open [PayOps Desk](http://127.0.0.1:8000) and sign in with **nayan@payopsdesk.local** / **password**. The engineer account is `neyamul@payopsdesk.local` with the same password. Demo accounts, merchant keys and payment records are for local testing only. Keep the application key stable after seeding because it encrypts merchant secrets.
 
 To use PostgreSQL, enable PDO PostgreSQL and set `DB_CONNECTION=pgsql` and the connection variables in `.env` before migrating. The demo seeder runs only in local and test environments.
+
+![PayOps Desk showing the conversation, first-response deadline and linked bKash webhook for ticket PO-1016](docs/images/tickets-workbench.png)
 
 ## Send a signed webhook
 
@@ -58,11 +70,10 @@ Repeating a signed event with the same ID returns the existing record. Reusing a
 
 ## Workbench behavior
 
-- A failure is an HTTP status of 400 or higher, or an event type containing `failed`, `timeout`, `reversed`, `rejected` or `dispute`. A payment can fail even if delivery succeeds. Replay simulates delivery locally and never initiates a payment.
-- Rules use case-insensitive substring matching. The first active match wins. A verified failure opens a ticket automatically only when a rule matches.
-- Public replies are stored in the ticket thread. Channel labels identify intake sources. No email or Telegram account is needed. Unresolved tickets without a public agent reply reach the SLA threshold after one hour. Dates display in Dhaka time.
-- Add a draft from a ticket to queue an existing automated reply. Approval and editing create a public message and preserve the original internal draft. The approval rate counts unchanged approvals divided by all completed reviews.
-- Escalations default to `logged_dry_run`. Set `PAYOPS_DESK_ESCALATION_WEBHOOK_URL` to a trusted relay to POST JSON after the issue is committed. The relay receives `target`, `title`, Markdown `description`, `text`, reproduction steps and a webhook excerpt. It handles provider credentials and routing to Linear, Slack or Telegram. Delivery failures stay visible in the timeline.
+- Replay simulates delivery locally. It never initiates a payment. A failed payment can arrive with HTTP 200.
+- The first active matching rule sets the priority and category for a verified failure. The first public team reply records the response time. The deadline is one hour after opening. Times display in Dhaka time.
+- Public replies stay in the ticket thread. The team contacts merchants through its usual channels. Reviewed drafts retain the original text.
+- Escalations default to `logged_dry_run`. Set `PAYOPS_DESK_ESCALATION_WEBHOOK_URL` to a trusted relay to send JSON after the issue is committed. The relay handles credentials and routing to Linear, Slack or Telegram.
 
 ## Data Model & Architecture
 
