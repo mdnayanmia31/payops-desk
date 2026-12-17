@@ -5,8 +5,8 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/
 import { Notice } from '@/layouts/app-layout';
 import { fullTime } from '@/lib/dates';
 import { rails, type WebhookDetails } from '@/types/webhook';
-import { router, useForm } from '@inertiajs/react';
-import { RotateCw } from 'lucide-react';
+import { Link, router, useForm } from '@inertiajs/react';
+import { ArrowUpRight, RotateCw, TicketPlus } from 'lucide-react';
 import { type ReactNode } from 'react';
 
 function Value({ label, children }: { label: string; children: ReactNode }) {
@@ -20,6 +20,7 @@ function Value({ label, children }: { label: string; children: ReactNode }) {
 
 export function WebhookInspector({ event, listUrl }: { event: WebhookDetails; listUrl: string }) {
     const replay = useForm({});
+    const ticket = useForm({});
     const close = () => router.get(listUrl, {}, { preserveScroll: true, replace: true });
 
     return (
@@ -98,6 +99,28 @@ export function WebhookInspector({ event, listUrl }: { event: WebhookDetails; li
                         <RotateCw />
                         {replay.processing ? 'Replaying…' : 'Simulate replay'}
                     </Button>
+                    {event.tickets?.length ? (
+                        <div className="flex max-h-24 flex-wrap gap-2 overflow-auto">
+                            {event.tickets.map((item) => (
+                                <Button key={item.id} asChild>
+                                    <Link href={'/tickets/' + item.id}>
+                                        View <code>{item.reference}</code>
+                                        <ArrowUpRight />
+                                    </Link>
+                                </Button>
+                            ))}
+                        </div>
+                    ) : (
+                        event.failed && (
+                            <Button
+                                disabled={ticket.processing || replay.processing}
+                                onClick={() => ticket.post('/webhooks/' + event.id + '/ticket')}
+                            >
+                                <TicketPlus />
+                                Open ticket
+                            </Button>
+                        )
+                    )}
                 </footer>
             </SheetContent>
         </Sheet>

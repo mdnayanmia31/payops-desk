@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /**
  * @property EscalationTarget $target
  * @property DeliveryStatus $delivery_status
+ * @property array<string, mixed> $payload_sent
  */
 #[Fillable([
     'ticket_id',

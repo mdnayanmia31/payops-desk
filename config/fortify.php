@@ -5,7 +5,7 @@ return [
     'username' => 'email',
     'email' => 'email',
     'lowercase_usernames' => true,
-    'home' => '/dashboard',
+    'home' => '/tickets',
     'limiters' => ['login' => 'login'],
     'features' => [],
 ];

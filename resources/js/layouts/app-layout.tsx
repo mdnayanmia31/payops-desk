@@ -13,6 +13,7 @@ import {
     AlertCircle,
     CheckCircle2,
     ChevronsUpDown,
+    Inbox,
     LayoutDashboard,
     LogOut,
     Menu,
@@ -23,6 +24,7 @@ import { type PropsWithChildren, useState } from 'react';
 
 const navigation = [
     { name: 'Overview', href: '/dashboard', icon: LayoutDashboard },
+    { name: 'Tickets', href: '/tickets', icon: Inbox },
     { name: 'Webhooks', href: '/webhooks', icon: Webhook },
 ];
 

@@ -2,6 +2,10 @@
 
 return [
 
+    'payops_desk' => [
+        'escalation_webhook_url' => env('PAYOPS_DESK_ESCALATION_WEBHOOK_URL'),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

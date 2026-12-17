@@ -16,6 +16,9 @@ use Illuminate\Support\Str;
 
 /**
  * @property WebhookSource $source
+ * @property array<string, mixed> $request_payload
+ * @property array<string, string> $request_headers
+ * @property array<array-key, mixed> $response_body
  * @property CarbonImmutable $received_at
  */
 #[Fillable([

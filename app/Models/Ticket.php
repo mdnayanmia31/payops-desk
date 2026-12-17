@@ -6,14 +6,20 @@ use App\Enums\TicketCategory;
 use App\Enums\TicketChannel;
 use App\Enums\TicketPriority;
 use App\Enums\TicketStatus;
+use Carbon\CarbonImmutable;
 use Database\Factories\TicketFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
+ * @property CarbonImmutable $created_at
+ * @property CarbonImmutable|null $first_response_at
+ * @property CarbonImmutable|null $resolved_at
  * @property TicketChannel $channel
  * @property TicketStatus $status
  * @property TicketPriority $priority
@@ -37,6 +43,8 @@ class Ticket extends Model
 {
     /** @use HasFactory<TicketFactory> */
     use HasFactory;
+
+    public const FIRST_RESPONSE_MINUTES = 60;
 
     /** @return array<string, string> */
     protected function casts(): array
@@ -79,5 +87,36 @@ class Ticket extends Model
     public function escalationLogs(): HasMany
     {
         return $this->hasMany(EscalationLog::class);
+    }
+
+    public function firstResponseDueAt(): CarbonImmutable
+    {
+        return $this->created_at->addMinutes(self::FIRST_RESPONSE_MINUTES);
+    }
+
+    public function isOverdue(): bool
+    {
+        return $this->status !== TicketStatus::Resolved && $this->first_response_at === null
+            && $this->firstResponseDueAt()->lessThanOrEqualTo(now());
+    }
+
+    /** @param Builder<Ticket> $query */
+    #[Scope]
+    protected function overdue(Builder $query): void
+    {
+        $query->where('status', '!=', TicketStatus::Resolved)
+            ->whereNull('first_response_at')
+            ->where('created_at', '<=', now()->subMinutes(self::FIRST_RESPONSE_MINUTES));
+    }
+
+    /** @param Builder<Ticket> $query */
+    #[Scope]
+    protected function search(Builder $query, string $search): void
+    {
+        $term = '%'.$search.'%';
+        $query->where(fn (Builder $query) => $query
+            ->whereLike('reference', $term)
+            ->orWhereLike('subject', $term)
+            ->orWhereHas('merchant', fn ($merchant) => $merchant->whereLike('name', $term)));
     }
 }
