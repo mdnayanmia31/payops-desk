@@ -1,4 +1,5 @@
 import { Brand } from '@/components/brand';
+import { PaymentText } from '@/components/payment-text';
 import { Button } from '@/components/ui/button';
 import {
     DropdownMenu,
@@ -151,7 +152,9 @@ export function Notice() {
             )}
         >
             <Icon className="size-4 shrink-0" />
-            {notice.message}
+            <span className="min-w-0 wrap-anywhere">
+                <PaymentText>{notice.message}</PaymentText>
+            </span>
             <button
                 className="ml-auto p-1"
                 aria-label="Dismiss message"

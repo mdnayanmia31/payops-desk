@@ -6,7 +6,8 @@ class WebhookRedactor
 {
     private const SENSITIVE = [
         'authorization', 'password', 'secret', 'token', 'apikey', 'pin',
-        'cardnumber', 'pan', 'cvv', 'cvc', 'signature', 'cookie', 'verifysign',
+        'cardnumber', 'cardno', 'pan', 'cvv', 'cvc', 'signature', 'cookie', 'verifysign',
+        'accountnumber', 'accountno', 'storepasswd', 'otp', 'privatekey',
     ];
 
     /**
@@ -17,6 +18,9 @@ class WebhookRedactor
     {
         foreach ($payload as $key => $value) {
             $name = strtolower(str_replace(['-', '_'], '', (string) $key));
+            if ($name === 'card' && is_array($value) && isset($value['number'])) {
+                $value['number'] = '[redacted]';
+            }
             if (str($name)->endsWith(self::SENSITIVE)) {
                 $payload[$key] = '[redacted]';
             } elseif (is_array($value)) {

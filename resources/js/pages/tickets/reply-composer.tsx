@@ -94,7 +94,7 @@ export function ReplyComposer({ ticketId }: { ticketId: number }) {
                 <FieldError message={form.errors.body || form.errors.visibility} />
                 <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs text-zinc-500">
-                        {internal ? 'Visible only to the team' : 'Visible to the merchant'}
+                        {internal ? 'Visible only to the team' : 'Posts to the public thread'}
                     </span>
                     <Button size="sm" disabled={form.processing || !form.data.body.trim()}>
                         {internal ? <LockKeyhole /> : <Send />}

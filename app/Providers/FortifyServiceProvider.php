@@ -19,9 +19,11 @@ class FortifyServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        Fortify::loginView(fn () => Inertia::render('auth/login', [
-            'demo' => app()->isLocal(),
-        ]));
+        Fortify::loginView(function () {
+            Inertia::clearHistory();
+
+            return Inertia::render('auth/login', ['demo' => app()->isLocal()]);
+        });
 
         RateLimiter::for('login', function (Request $request) {
             $email = Str::lower((string) $request->string('email'));

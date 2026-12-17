@@ -21,6 +21,7 @@ type Props = {
 export function FilterBar({ path, filters, placeholder, children }: Props) {
     const [search, setSearch] = useState(filters.search ?? '');
     const debounce = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+    const cancelSearch = useRef<(() => void) | undefined>(undefined);
     useEffect(() => {
         setSearch(filters.search ?? '');
         return () => clearTimeout(debounce.current);
@@ -32,7 +33,17 @@ export function FilterBar({ path, filters, placeholder, children }: Props) {
         router.get(
             withQuery(path, next),
             {},
-            { preserveState: true, preserveScroll: true, replace: field === 'search' },
+            {
+                preserveState: true,
+                preserveScroll: true,
+                replace: field === 'search',
+                onCancelToken: ({ cancel }) => {
+                    if (field === 'search') cancelSearch.current = cancel;
+                },
+                onFinish: () => {
+                    cancelSearch.current = undefined;
+                },
+            },
         );
     }
 
@@ -57,6 +68,7 @@ export function FilterBar({ path, filters, placeholder, children }: Props) {
                         value={search}
                         onChange={(event) => {
                             const term = event.target.value;
+                            cancelSearch.current?.();
                             setSearch(term);
                             clearTimeout(debounce.current);
                             debounce.current = setTimeout(() => apply('search', term), 320);

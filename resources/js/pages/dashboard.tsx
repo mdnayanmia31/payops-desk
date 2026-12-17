@@ -1,5 +1,6 @@
 import { withQuery } from '@/components/filter-bar';
 import { PageHeading } from '@/components/page-heading';
+import { PaymentText } from '@/components/payment-text';
 import { RefreshButton } from '@/components/refresh-button';
 import { ReviewPill, TicketPriority } from '@/components/ticket-labels';
 import { Timestamp } from '@/components/timestamp';
@@ -100,7 +101,7 @@ function RailTable({ webhooks }: { webhooks: OverviewMetrics['webhooks'] }) {
                 <tbody>
                     {webhooks['24h'].rails.map((row, index) => (
                         <tr key={row.source}>
-                            <td className="text-xs font-medium break-words sm:text-[13px]">
+                            <td className="text-xs font-medium wrap-anywhere sm:text-[13px]">
                                 <Link
                                     href={withQuery('/webhooks', { source: row.source })}
                                     className="hover:underline"
@@ -190,8 +191,8 @@ function Overdue({ tickets }: { tickets: OverviewMetrics['oldestOverdue'] }) {
                             >
                                 <code className="text-xs text-zinc-600">{ticket.reference}</code>
                                 <div className="min-w-0 grow basis-full space-y-0.5 sm:basis-48">
-                                    <p className="text-[13px] font-medium break-words">
-                                        {ticket.subject}
+                                    <p className="text-[13px] font-medium wrap-anywhere">
+                                        <PaymentText>{ticket.subject}</PaymentText>
                                     </p>
                                     <p className="text-xs text-zinc-500">{ticket.merchant.name}</p>
                                 </div>

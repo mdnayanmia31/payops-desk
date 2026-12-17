@@ -30,6 +30,7 @@ class WebhookIngestionService
             $response = $verified
                 ? ($metadata['response_body'] ?? ['received' => $status < 400])
                 : ['error' => 'Invalid webhook signature.'];
+            $payload = $this->redactor->redact($payload);
 
             $event = WebhookEvent::firstOrCreate(['event_uid' => $uid], [
                 'merchant_id' => $merchant->id,
@@ -41,14 +42,19 @@ class WebhookIngestionService
                 'latency_ms' => $metadata['latency_ms'] ?? 0,
                 'attempt_count' => 1,
                 'request_headers' => $headers,
-                'request_payload' => $this->redactor->redact($payload),
+                'request_payload' => $payload,
                 'response_body' => $this->redactor->redact($response),
                 'received_at' => now(),
             ]);
 
             if (! $event->wasRecentlyCreated) {
-                abort_if($event->merchant_id !== $merchant->id || $event->source !== $source
-                    || $event->event_type !== $metadata['event_type'] || ! $event->signature_valid, 409, 'Event ID conflict.');
+                abort_if(
+                    $event->merchant_id !== $merchant->id
+                    || $event->source !== $source
+                    || ! $event->signature_valid
+                    || json_encode($this->ordered($event->request_payload)) !== json_encode($this->ordered($payload)),
+                    409, 'Event ID conflict.'
+                );
 
                 return [$event, $event->tickets()->oldest('id')->first()];
             }
@@ -59,5 +65,25 @@ class WebhookIngestionService
 
             return [$event, $ticket];
         }, attempts: 3);
+    }
+
+    /**
+     * @param  array<array-key, mixed>  $data
+     * @return array<array-key, mixed>
+     */
+    private function ordered(array $data): array
+    {
+        // Retries may reorder object fields. Preserve the order of list entries and the types of payment identifiers.
+        if (! array_is_list($data)) {
+            ksort($data, SORT_STRING);
+        }
+
+        foreach ($data as $key => $value) {
+            if (is_array($value)) {
+                $data[$key] = $this->ordered($value);
+            }
+        }
+
+        return $data;
     }
 }

@@ -1,4 +1,5 @@
 import { FormField, Textarea } from '@/components/form-field';
+import { PaymentText } from '@/components/payment-text';
 import { Options, SelectField } from '@/components/select-field';
 import { Button } from '@/components/ui/button';
 import {
@@ -28,8 +29,9 @@ export function EscalateDialog({ ticket, eventUid, relayConfigured, open, onOpen
             <DialogContent>
                 <DialogHeader>
                     <DialogTitle>Escalate to engineering</DialogTitle>
-                    <DialogDescription>
-                        <code>{ticket.reference}</code> · {ticket.subject}
+                    <DialogDescription className="wrap-anywhere">
+                        <code>{ticket.reference}</code> ·{' '}
+                        <PaymentText>{ticket.subject}</PaymentText>
                     </DialogDescription>
                 </DialogHeader>
                 <Form

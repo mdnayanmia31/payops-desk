@@ -64,6 +64,7 @@ export default function Webhooks({ events, filters, selected }: Props) {
         <>
             <PageHeading
                 title="Webhooks"
+                showNotice={!selected}
                 description={
                     events.meta.total +
                     (events.meta.total === 1 ? ' event' : ' events') +

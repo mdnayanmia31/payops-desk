@@ -1,3 +1,4 @@
+import { PaymentText } from '@/components/payment-text';
 import { TicketChannel, TicketPriority, TicketStatus } from '@/components/ticket-labels';
 import { Button } from '@/components/ui/button';
 import { Notice } from '@/layouts/app-layout';
@@ -68,8 +69,8 @@ export default function ShowTicket({
                         </Button>
                     </div>
                 </div>
-                <h1 className="text-[22px] leading-8 font-semibold tracking-tight break-words">
-                    {ticket.subject}
+                <h1 className="text-[22px] leading-8 font-semibold tracking-tight wrap-anywhere">
+                    <PaymentText>{ticket.subject}</PaymentText>
                 </h1>
                 <div className="flex flex-wrap items-center gap-3">
                     <TicketStatus status={ticket.status} />

@@ -1,5 +1,6 @@
 import { FieldError } from '@/components/field-error';
 import { FormField, Textarea } from '@/components/form-field';
+import { PaymentText } from '@/components/payment-text';
 import { Options, SelectField } from '@/components/select-field';
 import { Button } from '@/components/ui/button';
 import {
@@ -109,7 +110,7 @@ export function ReviewActions({ draft }: { draft: Draft }) {
                             </FormField>
                         ) : (
                             <p className="max-h-40 overflow-auto rounded-md border bg-zinc-50 p-3 text-[13px] leading-5 whitespace-pre-wrap text-zinc-700">
-                                {draft.body}
+                                <PaymentText>{draft.body}</PaymentText>
                             </p>
                         )}
                         <FormField

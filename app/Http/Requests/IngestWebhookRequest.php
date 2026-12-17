@@ -19,6 +19,8 @@ class IngestWebhookRequest extends FormRequest
 
         try {
             $decoded = json_decode($body, true, 48, JSON_THROW_ON_ERROR | JSON_BIGINT_AS_STRING);
+            // Exponents outside PHP's finite range decode to INF and cannot be stored as JSON.
+            json_encode($decoded, JSON_THROW_ON_ERROR);
         } catch (JsonException) {
             throw ValidationException::withMessages(['payload' => 'Expected a valid JSON object.']);
         }
@@ -54,7 +56,7 @@ class IngestWebhookRequest extends FormRequest
             'latency_ms' => ['sometimes', 'integer', 'between:0,2147483647'],
             'endpoint_url' => ['sometimes', 'url:http,https', 'max:2048', 'not_regex:/[?#@]/'],
             'response_body' => ['sometimes', 'array'],
-            'subject' => ['sometimes', 'string', 'max:200'],
+            'subject' => ['sometimes', 'string', 'max:200', 'not_regex:/\x00/'],
         ];
     }
 

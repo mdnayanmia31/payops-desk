@@ -6,10 +6,12 @@ export function PageHeading({
     title,
     description,
     action,
+    showNotice = true,
 }: {
     title: string;
     description?: ReactNode;
     action?: ReactNode;
+    showNotice?: boolean;
 }) {
     return (
         <>
@@ -21,7 +23,7 @@ export function PageHeading({
                 </div>
                 {action}
             </div>
-            <Notice />
+            {showNotice && <Notice />}
         </>
     );
 }

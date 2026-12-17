@@ -3,6 +3,7 @@ import { FilterBar } from '@/components/filter-bar';
 import { FilterTabs } from '@/components/filter-tabs';
 import { PageHeading } from '@/components/page-heading';
 import { Pagination } from '@/components/pagination';
+import { PaymentText } from '@/components/payment-text';
 import { RefreshButton } from '@/components/refresh-button';
 import { Options, SelectField } from '@/components/select-field';
 import { ReviewPill, TicketChannel } from '@/components/ticket-labels';
@@ -40,9 +41,9 @@ function ReviewCard({ draft }: { draft: Draft }) {
                         <ReviewPill status={draft.ai_review_status} />
                     </div>
                 </header>
-                <h2 className="font-semibold break-words">
+                <h2 className="font-semibold wrap-anywhere">
                     <Link href={'/tickets/' + ticket.id} className="hover:underline">
-                        {ticket.subject}
+                        <PaymentText>{ticket.subject}</PaymentText>
                     </Link>
                 </h2>
                 <div className="space-y-3 rounded-md border bg-zinc-50 p-3 sm:px-4">
@@ -51,14 +52,14 @@ function ReviewCard({ draft }: { draft: Draft }) {
                             Original draft
                         </span>
                     )}
-                    <p className="leading-6 break-words whitespace-pre-wrap text-zinc-700">
-                        {draft.body}
+                    <p className="leading-6 wrap-anywhere whitespace-pre-wrap text-zinc-700">
+                        <PaymentText>{draft.body}</PaymentText>
                     </p>
                     {draft.edited_body && (
                         <div className="space-y-1 border-t pt-3">
                             <p className="text-xs font-medium text-zinc-500">Sent reply</p>
-                            <p className="leading-6 break-words whitespace-pre-wrap text-zinc-700">
-                                {draft.edited_body}
+                            <p className="leading-6 wrap-anywhere whitespace-pre-wrap text-zinc-700">
+                                <PaymentText>{draft.edited_body}</PaymentText>
                             </p>
                         </div>
                     )}

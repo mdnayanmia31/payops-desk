@@ -1,4 +1,5 @@
 import { JsonViewer } from '@/components/json-viewer';
+import { PaymentText } from '@/components/payment-text';
 import { Pill } from '@/components/pill';
 import { ReviewPill } from '@/components/ticket-labels';
 import { Timestamp } from '@/components/timestamp';
@@ -52,8 +53,8 @@ function Message({ message, merchant }: { message: TicketMessage; merchant: stri
                         <Timestamp value={message.created_at} />
                     </span>
                 </header>
-                <p className="leading-[1.65] break-words whitespace-pre-wrap text-zinc-700">
-                    {message.body}
+                <p className="leading-[1.65] wrap-anywhere whitespace-pre-wrap text-zinc-700">
+                    <PaymentText>{message.body}</PaymentText>
                 </p>
                 {draft && message.author && (
                     <p className="mt-3 text-xs text-zinc-500">

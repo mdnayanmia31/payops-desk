@@ -54,6 +54,17 @@ class AuthenticationTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_the_login_screen_clears_encrypted_ticket_history_after_sign_out(): void
+    {
+        $page = $this->actingAs(User::factory()->create())->get('/tickets')->assertOk()->inertiaPage();
+        $this->assertTrue($page['encryptHistory']);
+
+        $this->post('/logout')->assertRedirect('/');
+        $login = $this->get('/login')->assertOk()->inertiaPage();
+        $this->assertTrue($login['clearHistory']);
+        $this->assertNull($login['props']['auth']['user']);
+    }
+
     public function test_users_are_rate_limited(): void
     {
         $user = User::factory()->create();

@@ -3,6 +3,7 @@ import { FilterBar } from '@/components/filter-bar';
 import { FilterTabs } from '@/components/filter-tabs';
 import { PageHeading } from '@/components/page-heading';
 import { Pagination } from '@/components/pagination';
+import { PaymentText } from '@/components/payment-text';
 import { Options, SelectField } from '@/components/select-field';
 import { Assignee, TicketChannel, TicketPriority, TicketStatus } from '@/components/ticket-labels';
 import { Timestamp } from '@/components/timestamp';
@@ -120,10 +121,10 @@ export default function Tickets({ tickets, merchants, filters, counts }: Props) 
                                 </td>
                                 <td className="w-full min-w-48">
                                     <Link
-                                        className="row-link leading-5 font-medium text-zinc-900"
+                                        className="row-link leading-5 font-medium wrap-anywhere text-zinc-900"
                                         href={'/tickets/' + ticket.id}
                                     >
-                                        {ticket.subject}
+                                        <PaymentText>{ticket.subject}</PaymentText>
                                     </Link>
                                     <p className="mt-1 text-xs text-zinc-500">
                                         {ticket.merchant.name}
@@ -160,7 +161,9 @@ export default function Tickets({ tickets, merchants, filters, counts }: Props) 
                                     <Timestamp value={ticket.updated_at} />
                                 </div>
                                 <div>
-                                    <p className="font-medium">{ticket.subject}</p>
+                                    <p className="font-medium wrap-anywhere">
+                                        <PaymentText>{ticket.subject}</PaymentText>
+                                    </p>
                                     <p className="mt-1 text-xs text-zinc-500">
                                         {ticket.merchant.name}
                                     </p>
