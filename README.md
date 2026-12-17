@@ -1,6 +1,17 @@
 # PayOps Desk
 
-PayOps Desk is an internal workbench for Bangladesh payment support teams. Engineers can inspect webhook failures, connect them to merchant conversations, track first responses and resolutions, review automated drafts, and send reproducible issues to engineering.
+[![CI](https://github.com/mdnayanmia31/payops-desk/actions/workflows/tests.yml/badge.svg)](https://github.com/mdnayanmia31/payops-desk/actions/workflows/tests.yml)
+
+PayOps Desk is a support workbench for teams handling payments in Bangladesh. Engineers can trace a failed webhook to a merchant ticket, track response times, review draft replies and escalate bugs with the payment details attached.
+
+```mermaid
+flowchart LR
+    A["Signed webhook"] --> B["Verify and log"]
+    B -->|Failure matches a rule| C["Support ticket"]
+    D["Merchant report"] --> C
+    C -->|Approve or edit a draft| E["Public reply"]
+    C -->|Confirm a bug| F["Engineering issue"]
+```
 
 ## Stack and rails
 
@@ -18,6 +29,20 @@ PayOps Desk is an internal workbench for Bangladesh payment support teams. Engin
 | [Draft review and escalation](docs/ai-review-and-escalation.md) | Reviewers and support leads | Classify a draft failure or prepare an engineering issue. |
 | [Testing and bug log](docs/testing-and-bug-log.md) | QA and engineering teams | Check results for both databases, browser tests and regression fixes. |
 
+## Screenshots
+
+Select any screenshot to see it at full size.
+
+| Operations overview | Ticket inbox |
+| :---: | :---: |
+| [![SLA breaches, failure rates by rail and draft review outcomes](docs/images/ops-overview.png)](docs/images/ops-overview.png) | [![Ticket filters, priorities, channels and assignees](docs/images/tickets-inbox.png)](docs/images/tickets-inbox.png) |
+| **Ticket workbench** | **Webhook inspector** |
+| [![Conversation, first-response deadline and linked bKash timeout for PO-1016](docs/images/tickets-workbench.png)](docs/images/tickets-workbench.png) | [![Verified bKash event with request JSON and a link to PO-1016](docs/images/webhook-inspector.png)](docs/images/webhook-inspector.png) |
+| **Engineering escalation** | **Triage rules** |
+| [![Reproduction steps and linked BanglaQR settlement timeout](docs/images/ticket-escalation.png)](docs/images/ticket-escalation.png) | [![Five ordered rules with priorities and automatic escalation for Stripe disputes](docs/images/triage-rules.png)](docs/images/triage-rules.png) |
+| **Draft edits** | **Mobile review queue** |
+| [![Original drafts and the replies reviewers sent for BanglaQR and Nagad](docs/images/ai-review-edits.png)](docs/images/ai-review-edits.png) | [<img src="docs/images/ai-reviews.png" width="30%" alt="Pending drafts with reject, edit and approve actions on a phone">](docs/images/ai-reviews.png) |
+
 ## Run locally
 
 Use PHP 8.3+ with PDO SQLite, Composer 2, Node 22.13+ and npm. Run the following commands in a fresh clone.
@@ -34,8 +59,6 @@ composer run dev
 Open [PayOps Desk](http://127.0.0.1:8000) and sign in with **nayan@payopsdesk.local** / **password**. The engineer account is `neyamul@payopsdesk.local` with the same password. Demo accounts, merchant keys and payment records are for local testing only. Keep the application key stable after seeding because it encrypts merchant secrets.
 
 To use PostgreSQL, enable PDO PostgreSQL and set `DB_CONNECTION=pgsql` and the connection variables in `.env` before migrating. The demo seeder runs only in local and test environments.
-
-![PayOps Desk showing the conversation, first-response deadline and linked bKash webhook for ticket PO-1016](docs/images/tickets-workbench.png)
 
 ## Send a signed webhook
 
@@ -92,4 +115,4 @@ npx tsc --noEmit
 npm run build
 ```
 
-The tests use in-memory SQLite by default and block unexpected outbound HTTP calls.
+Local tests use in-memory SQLite by default and block unexpected outbound HTTP calls. [CI](https://github.com/mdnayanmia31/payops-desk/actions/workflows/tests.yml) runs the suite on SQLite and PostgreSQL 18 for pull requests and pushes to `main`.
