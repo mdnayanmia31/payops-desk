@@ -68,8 +68,8 @@ function Sidebar({ close }: { close?: () => void }) {
                             <span className="block truncate text-[13px] font-medium">
                                 {user.name}
                             </span>
-                            <span className="block truncate text-xs text-zinc-500">
-                                {user.email}
+                            <span className="block truncate text-xs text-zinc-500 capitalize">
+                                {user.role}
                             </span>
                         </span>
                         <ChevronsUpDown className="ml-auto size-4 shrink-0 text-zinc-500" />

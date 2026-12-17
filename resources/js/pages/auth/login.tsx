@@ -26,7 +26,9 @@ export default function Login({ demo }: { demo: boolean }) {
                         {({ processing, errors }) => (
                             <>
                                 <div className="space-y-2">
-                                    <label htmlFor="email">Email address</label>
+                                    <label className="block" htmlFor="email">
+                                        Email address
+                                    </label>
                                     <Input
                                         name="email"
                                         id="email"
@@ -39,7 +41,9 @@ export default function Login({ demo }: { demo: boolean }) {
                                     <FieldError message={errors.email} />
                                 </div>
                                 <div className="space-y-2">
-                                    <label htmlFor="password">Password</label>
+                                    <label className="block" htmlFor="password">
+                                        Password
+                                    </label>
                                     <Input
                                         name="password"
                                         id="password"
